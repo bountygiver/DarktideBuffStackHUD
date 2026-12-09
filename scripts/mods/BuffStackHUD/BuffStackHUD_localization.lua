@@ -1,5 +1,7 @@
 local mod = get_mod("BuffStackHUD")
 local BuffTemplates = require("scripts/settings/buff/buff_templates")
+local BuffSettings = require("scripts/settings/buff/buff_settings")
+local buff_targets = BuffSettings.targets
 
 mod.buff_names = {}
 mod.buff_max = 6
@@ -34,6 +36,18 @@ local loc = {
 	},
 	chaos_beast_of_nurgle_hit_by_vomit = {
 		en = "Beast of Nurgle Vomit"
+	},
+	spillway_wizard_toughness_reduction_stacking = {
+		en = "Spillway Curse"
+	},
+	vortex_grabbed = {
+		en = "Sand Vortex"
+	},
+	grudge_mark_cursed_aura_curse = {
+		en = "Grudge Marked"
+	},
+	poxwalker_spewer_puked_on = {
+		en = "Poxwalker Spewer"
 	},
 	fire_burninating = {
 		en = "Burning"
@@ -119,6 +133,12 @@ local loc = {
 	zealot_channel_toughness_bonus = {
 		en = Localize("loc_talent_zealot_bolstering_prayer")
 	},
+	zealot_channel_damage = {
+		en = Localize("loc_talent_zealot_zealot_channel_grants_offensive_buff")
+	},
+	zealot_channel_toughness_damage_reduction = {
+		en = Localize("loc_talent_zealot_zealot_channel_grants_defensive_buff")
+	},
 	zealot_multi_hits_increase_impact_effect = {
 		en = Localize("loc_talent_zealot_multi_hits_increase_impact")
 	},
@@ -136,6 +156,9 @@ local loc = {
 	},
 	zealot_kills_increase_damage_of_next_melee_effect = {
 		en = Localize("loc_talent_zealot_kills_increase_damage_of_next_melee")
+	},
+	zealot_resist_death_golden_toughness_buff = {
+		en = Localize("loc_talent_zealot_resist_death_recuperate")
 	},
 	zealot_stacking_rending_buff = {
 		en = Localize("loc_talent_zealot_crits_rend")
@@ -224,6 +247,51 @@ local loc = {
 	cryptic_stacking_tdr_buff = {
 		en = Localize("loc_talent_cryptic_stacking_tdr")
 	},
+	dauntless_ability_whip_climbing_return_effect = {
+		en = Localize("loc_dauntless_ability_whip_climbing_return_name")
+	},
+	dauntless_ally_hit_by_whip = {
+		en = Localize("loc_dauntless_ability_whip_allies_name")
+	},
+	dauntless_banner_toughness_bonus = {
+		en = Localize("loc_dauntless_ability_banner_name")
+	},
+	dauntless_keystone_auto_chastise_stack = {
+		en = Localize("loc_dauntless_keystone_auto_chastise_name")
+	},
+	-- dauntless_passive_damage_reduction_on_hit_stack = {
+	-- 	en = Localize("loc_dauntless_passive_damage_reduction_on_hit_name")
+	-- },
+	-- dauntless_passive_double_tag_co_strikes_stack = {
+	-- 	en = Localize("loc_dauntless_passive_double_tag_co_strikes_name")
+	-- },
+	dauntless_passive_heavy_attacks_increases_heavy_attacks_damage_stack = {
+		en = Localize("loc_dauntless_passive_heavy_attacks_increases_heavy_attacks_damage_name")
+	},
+	-- dauntless_passive_melee_damage_on_block_stack = {
+	-- 	en = Localize("loc_dauntless_passive_melee_damage_on_block_name")
+	-- },
+	dauntless_passive_melee_hits_dmg_stack = {
+		en = Localize("loc_dauntless_passive_melee_hits_dmg_name")
+	},
+	dauntless_passive_melee_hits_give_impact_stack = {
+		en = Localize("loc_dauntless_passive_melee_hits_give_impact_name")
+	},
+	-- dauntless_passive_melee_hits_increase_attack_speed_and_power_stack = {
+	-- 	en = Localize("loc_dauntless_passive_melee_hits_increase_attack_speed_and_power_name")
+	-- },
+	-- dauntless_passive_melee_hits_increase_damage_based_on_clip_stack = {
+	-- 	en = Localize("loc_dauntless_passive_melee_hits_increase_damage_based_on_clip_name")
+	-- },
+	dauntless_passive_melee_kills_increase_ability_resource_restored_stack = {
+		en = Localize("loc_dauntless_passive_melee_kills_increase_ability_resource_restored_name")
+	},
+	dauntless_passive_rending_on_weakspot_hit_buff = {
+		en = Localize("loc_dauntless_passive_rending_on_weakspot_hit_name")
+	},
+	-- dauntless_passive_strength_on_critical_hit_buff = {
+	-- 	en = Localize("loc_dauntless_passive_strength_on_critical_hit_name")
+	-- },
 	vultures_mark = {
 		en = Localize("loc_talent_broker_keystone_vultures_mark_on_kill")
 	},
@@ -235,7 +303,7 @@ local loc = {
 	},
 	weapon_trait_bespoke_powersword_p3_guaranteed_melee_crit_on_activated_kill_effect_percentage_capped = {
 		en = "Power Sword Guarantee Crit"
-	},
+	}
 }
 
 local hide_buffs = {
@@ -262,8 +330,17 @@ local hide_buffs = {
 	neurotoxin_interval_buff2 = 1,
 	neurotoxin_interval_buff3 = 1,
 	saw_rending_debuff = 1,
+	stackable_hit_mass_reduction_debuff = 1,
+	combatsword_shield_p1_melee_attack_speed_and_damage_debuff = 1,
+	combatsword_shield_p1_melee_attack_speed_debuff = 1,
 	bleed_long = 1, -- Looks unused
 	cryptic_power_generation_strength_base_stack = 1, -- Looks unused
+	dauntless_passive_damage_reduction_on_hit_stack = 1, -- Placeholder talent
+	dauntless_passive_double_tag_co_strikes_stack = 1, -- Placeholder talent
+	dauntless_passive_melee_damage_on_block_stack = 1, -- Placeholder talent
+	dauntless_passive_melee_hits_increase_attack_speed_and_power_stack = 1, -- Placeholder talent
+	dauntless_passive_melee_hits_increase_damage_based_on_clip_stack = 1, -- Placeholder talent
+	dauntless_passive_strength_on_critical_hit_buff = 1, -- Placeholder talent
 	expedition_max_toughness_buff = 1, -- Unreferenced buff
 }
 
@@ -610,11 +687,11 @@ for buff_name, buff in pairs(BuffTemplates) do
 end
 
 for buff_name, buff in pairs(BuffTemplates) do
-	if not mod.group_buffs[buff_name] then
+	if not mod.group_buffs[buff_name] and not hide_buffs[buff_name] then
 		if override_buffs[buff_name] then
 			mod.buff_names[#mod.buff_names + 1] = buff_name
 			loc[buff_name] = { en = override_buffs[buff_name] or buff_name }
-		elseif buff.max_stacks and buff.max_stacks > 1 and not hide_buffs[buff_name] then
+		elseif buff.max_stacks and buff.max_stacks > 1 and buff.target ~= buff_targets.minion_only then
 			if buff.duration and buff.duration > 0 then
 				mod.buff_names[#mod.buff_names + 1] = buff_name
 			elseif mod.group_buffs[buff_name] == nil then
