@@ -60,7 +60,7 @@ for _, buff_name in ipairs(mod.buff_names) do
 				type = "dropdown",
 				default_value = "dark_magenta",
 				options = table.clone(color_option)
-			}
+			},
 		}
 	}
 	lock_options[#lock_options + 1] = {

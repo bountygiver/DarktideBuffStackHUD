@@ -68,7 +68,7 @@ local loc = {
 		en = Localize("loc_talent_ogryn_crit_chance_on_kill")
 	},
 	ogryn_heavy_hitter_damage_effect = {
-		en = Localize("loc_talent_ogryn_heavy_hitter_max_stacks_improves_toughness")
+		en = Localize("loc_talent_ogryn_passive_heavy_hitter")
 	},
 	ogryn_blo_stacking_buff = {
 		en = Localize("loc_talent_ogryn_chance_to_not_consume_ammo")
@@ -163,9 +163,9 @@ local loc = {
 	zealot_stacking_rending_buff = {
 		en = Localize("loc_talent_zealot_crits_rend")
 	},
-	zealot_stacking_weakspot_power_effect = {
-		en = Localize("loc_talent_zealot_stacking_weakspot_power")
-	},
+	-- zealot_stacking_weakspot_power_effect = {
+	-- 	en = Localize("loc_talent_zealot_stacking_weakspot_power")
+	-- },
 	adamant_crit_chance_on_kill_effect = {
 		en = Localize("loc_talent_adamant_crit_chance_on_kill")
 	},
@@ -335,6 +335,7 @@ local hide_buffs = {
 	combatsword_shield_p1_melee_attack_speed_debuff = 1,
 	bleed_long = 1, -- Looks unused
 	cryptic_power_generation_strength_base_stack = 1, -- Looks unused
+	zealot_stacking_weakspot_power_effect = 1, -- Placeholder talent
 	dauntless_passive_damage_reduction_on_hit_stack = 1, -- Placeholder talent
 	dauntless_passive_double_tag_co_strikes_stack = 1, -- Placeholder talent
 	dauntless_passive_melee_damage_on_block_stack = 1, -- Placeholder talent
@@ -664,6 +665,26 @@ mod.group_overrides = {
 			"weapon_trait_bespoke_plasmagun_p1_power_bonus_on_continuous_fire",
 		}
 	},
+	weap_trait_chance_based_on_aim_time = {
+		loc = {
+			en = "Surgical"
+		},
+		buffs = {
+			"weap_trait_chance_based_on_aim_time",
+			"weapon_trait_bespoke_autogun_p3_crit_chance_based_on_aim_time",
+			"weapon_trait_bespoke_bolter_p1_crit_chance_based_on_aim_time",
+			"weapon_trait_bespoke_boltpistol_p1_crit_chance_based_on_aim_time",
+			"weapon_trait_bespoke_crossbow_p1_crit_chance_based_on_aim_time",
+			"weapon_trait_bespoke_lasgun_p2_crit_chance_based_on_aim_time",
+			"weapon_trait_bespoke_ogryn_gauntlet_p1_windup_increases_power",
+			"weapon_trait_bespoke_ogryn_heavystubber_p2_crit_chance_based_on_aim_time",
+			"weapon_trait_bespoke_ogryn_thumper_p1_crit_chance_based_on_aim_time",
+			"weapon_trait_bespoke_ogryn_thumper_p3_crit_chance_based_on_aim_time",
+			"weapon_trait_bespoke_phosphor_pistol_p1_crit_chance_based_on_aim_time",
+			"weapon_trait_bespoke_shotpistol_shield_p1_crit_chance_based_on_aim_time",
+			"weapon_trait_bespoke_stubrevolver_p1_crit_chance_based_on_aim_time",
+		}
+	}
 }
 mod.group_buffs = {}
 mod.child_parent_buffs = {}
