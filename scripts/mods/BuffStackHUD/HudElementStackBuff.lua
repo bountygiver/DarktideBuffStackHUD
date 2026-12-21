@@ -1,7 +1,6 @@
 local mod = get_mod("BuffStackHUD")
 local UIWorkspaceSettings = require("scripts/settings/ui/ui_workspace_settings")
 local UIWidget = require("scripts/managers/ui/ui_widget")
-local UIHudSettings = require("scripts/settings/ui/ui_hud_settings")
 
 local definitions = {
   	scenegraph_definition = {
@@ -99,15 +98,11 @@ local _populate_buff = function(widget, buff_name, stack_count, max_stack, durat
 	widget.style.charge_bar.material_values.progress = math.lerp(0.028, 0.252, duration_pct)
 	widget.style.charge_bar.material_values.color_blend = stack_count > max_stack and 1 or math.lerp(0.01, 1, stack_count / (max_stack or 1))
 
-	local custom_color = mod.colors[buff_name]
-	if custom_color and Color[custom_color] then
-		widget.style.stack.text_color = Color[custom_color](255, true)
-		widget.style.charge_bar.color = Color[custom_color](255, true)
-		widget.style.label.text_color = Color[custom_color](255, true)
-	else
-		widget.style.stack.text_color = Color.dark_magenta(255, true)
-		widget.style.charge_bar.color = Color.dark_magenta(255, true)
-		widget.style.label.text_color = Color.dark_magenta(255, true)
+	local custom_color = mod.colors[buff_name] or {255, 255, 255, 255}
+	if custom_color then
+		widget.style.stack.text_color = custom_color
+		widget.style.charge_bar.color = custom_color
+		widget.style.label.text_color = custom_color
 	end
 end
 
@@ -126,7 +121,6 @@ HudElementStackBuff.update = function(self, dt, t, ui_renderer, render_settings,
 	if not player or not player.player_unit then
 		return self:clear_timer()
 	end
-	local archetype = player:archetype_name()
 	local buff_extensions = ScriptUnit.extension(player.player_unit, "buff_system")
 	if not buff_extensions then
 		return self:clear_timer()
@@ -135,7 +129,6 @@ HudElementStackBuff.update = function(self, dt, t, ui_renderer, render_settings,
 	local nodupe = {}
 	local buffs_needs_slots = {}
 	local reserved_slots = {}
-	local duration_need_update = {}
 	local buff_pairs = {}
 	for _, buff in pairs(buff_extensions._buffs_by_index) do
 		local template = buff:template()
@@ -160,6 +153,13 @@ HudElementStackBuff.update = function(self, dt, t, ui_renderer, render_settings,
 							duration_pct = rage_real_buff:duration_progress() or 0
 							duration = rage_real_buff:duration() or 0
 						end
+					end
+				elseif template.name == "dauntless_keystone_radiance" then
+					-- Sister's radiance buff stores the duration and the stacks on separate buff instances
+					local child_buff = buff_extensions._stacking_buffs["dauntless_keystone_radiance_stack"]
+					if child_buff then
+						duration = template.active_duration
+						buff_stack = child_buff:stat_buff_stacking_count() or 0
 					end
 				end
 				local finished = buff._template_data and buff._template_data.finish

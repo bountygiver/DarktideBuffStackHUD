@@ -32,7 +32,7 @@ local function get_toggles()
 	end
 	for _, buff_name in ipairs(mod.buff_names) do
 		if mod:get("enable_" .. buff_name) then
-			mod.colors[buff_name] = mod:get("color_" .. buff_name) or "dark_magenta"
+			mod.colors[buff_name] = mod:get("color_new_" .. buff_name) or {255, 255, 255, 255}
 			mod.labels[buff_name] = mod:get("showlabel_" .. buff_name)
 			local reserve_idx = reserve_grp[buff_name]
 			if reserve_idx then
@@ -44,7 +44,7 @@ local function get_toggles()
 		if mod:get("enable_g_" .. group_name) then
 			local reserve_idx = reserve_grp["g_" .. group_name]
 			for _, buff_name in ipairs(group.buffs) do
-				mod.colors[buff_name] = mod:get("color_g_" .. group_name) or "dark_magenta"
+				mod.colors[buff_name] = mod:get("color_new_g_" .. group_name) or {255, 255, 255, 255}
 				mod.labels[buff_name] = mod:get("showlabel_g_" .. group_name)
 				if reserve_idx then
 					mod.reserve[buff_name] = reserve_idx

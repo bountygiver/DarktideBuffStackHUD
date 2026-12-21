@@ -295,15 +295,9 @@ local loc = {
 	vultures_mark = {
 		en = Localize("loc_talent_broker_keystone_vultures_mark_on_kill")
 	},
-	weapon_trait_bespoke_chainaxe_p1_guaranteed_melee_crit_on_activated_kill_effect = {
-		en = "Chain Axe Guarantee Crit"
-	},
-	weapon_trait_bespoke_combataxe_p2_guaranteed_melee_crit_after_crit_weakspot_kill_effect_percentage = {
-		en = "Combat Axe Guarantee Crit"
-	},
 	weapon_trait_bespoke_powersword_p3_guaranteed_melee_crit_on_activated_kill_effect_percentage_capped = {
 		en = "Power Sword Guarantee Crit"
-	}
+	},
 }
 
 local hide_buffs = {
@@ -343,12 +337,16 @@ local hide_buffs = {
 	dauntless_passive_melee_hits_increase_damage_based_on_clip_stack = 1, -- Placeholder talent
 	dauntless_passive_strength_on_critical_hit_buff = 1, -- Placeholder talent
 	expedition_max_toughness_buff = 1, -- Unreferenced buff
+	weapon_trait_bespoke_chainaxe_p1_guaranteed_melee_crit_on_activated_kill_effect = 1, -- Not a stacking buff
+	weapon_trait_bespoke_combataxe_p2_guaranteed_melee_crit_after_crit_weakspot_kill_effect_percentage  = 1, -- Not a stacking buff
 }
 
 local override_buffs = {
 	veteran_weapon_switch_ranged_visual = "Weapon Specialist (Stored)",
 	psyker_guaranteed_ranged_shot_on_stacked = Localize("loc_talent_psyker_weakspot_grants_crit"),
 	zealot_fanatic_rage = Localize("loc_talent_zealot_fanatic_rage"),
+	dauntless_keystone_radiance = Localize("loc_dauntless_keystone_radiance_name"),
+	weapon_trait_bespoke_combatsword_p4_elite_kills_grants_stackable_melee_power_child = "Superiority",
 }
 
 mod.group_overrides = {
@@ -407,25 +405,12 @@ mod.group_overrides = {
 			"zealot_quickness_active_increased_duration",
 		}
 	},
-	uncanny_strike = {
-		loc = {
-			en = "Uncanny Strike"
-		},
-		buffs = {
-			"stacking_rending_on_weakspot_parent",
-			"stacking_rending_on_weakspot_child",
-			"weapon_trait_bespoke_combataxe_p3_stacking_rending_on_weakspot_child",
-			"weapon_trait_bespoke_combatknife_p1_stacking_rending_on_weakspot_child",
-			"weapon_trait_bespoke_combatsword_p3_stacking_rending_on_weakspot_child",
-			"weapon_trait_bespoke_forcesword_p1_stacking_rending_on_weakspot_child",
-			"weapon_trait_bespoke_dual_shivs_p1_stacking_rending_on_weakspot_child",
-		}
-	},
 	staff_charger = {
 		loc = {
 			en = "Warp Flurry"
 		},
 		buffs = {
+			-- faster_charge_on_chained_secondary_attacks_child
 			"weapon_trait_bespoke_forcestaff_p1_faster_charge_on_chained_secondary_attacks_child",
 			"weapon_trait_bespoke_forcestaff_p2_faster_charge_on_chained_secondary_attacks_child",
 			"weapon_trait_bespoke_forcestaff_p3_faster_charge_on_chained_secondary_attacks_child",
@@ -437,9 +422,12 @@ mod.group_overrides = {
 			en = "Dumdum"
 		},
 		buffs = {
+			-- consecutive_hits_increases_close_damage_child
+			"weapon_trait_bespoke_arc_rifle_p1_consecutive_hits_increases_close_damage_child",
 			"weapon_trait_bespoke_autogun_p1_consecutive_hits_increases_close_damage_child",
 			"weapon_trait_bespoke_lasgun_p3_consecutive_hits_increases_close_damage_child",
 			"weapon_trait_bespoke_laspistol_p1_consecutive_hits_increases_close_damage_child",
+			"weapon_trait_bespoke_needlepistol_p1_consecutive_hits_increases_close_damage_child",
 		},
 	},
 	weap_trait_increase_close_damage_on_close_kill_child = {
@@ -447,6 +435,7 @@ mod.group_overrides = {
 			en = "Fire Frenzy"
 		},
 		buffs = {
+			-- increase_close_damage_on_close_kill_child
 			"weapon_trait_bespoke_autogun_p1_increase_close_damage_on_close_kill_child",
 			"weapon_trait_bespoke_autogun_p2_increase_close_damage_on_close_kill_child",
 			"weapon_trait_bespoke_bolter_p1_increase_close_damage_on_close_kill_child",
@@ -455,6 +444,9 @@ mod.group_overrides = {
 			"weapon_trait_bespoke_ogryn_rippergun_p1_increase_close_damage_on_close_kill_child",
 			"weapon_trait_bespoke_shotgun_p1_increase_close_damage_on_close_kill_child",
 			"weapon_trait_bespoke_shotgun_p2_increase_close_damage_on_close_kill_child",
+			"weapon_trait_bespoke_shotgun_p3_increase_close_damage_on_close_kill_child",
+			"weapon_trait_bespoke_shotgun_p4_increase_close_damage_on_close_kill_child",
+			"weapon_trait_bespoke_shotpistol_shield_p1_increase_close_damage_on_close_kill_child",
 		},
 	},
 	weap_trait_increase_power_on_close_kill_child = {
@@ -462,6 +454,7 @@ mod.group_overrides = {
 			en = "Deathspitter"
 		},
 		buffs = {
+			-- increase_power_on_close_kill_child
 			"weapon_trait_bespoke_autogun_p1_increase_power_on_close_kill_child",
 			"weapon_trait_bespoke_autogun_p2_increase_power_on_close_kill_child",
 			"weapon_trait_bespoke_lasgun_p3_increase_power_on_close_kill_child",
@@ -469,6 +462,9 @@ mod.group_overrides = {
 			"weapon_trait_bespoke_ogryn_heavystubber_p2_increase_power_on_close_kill_child",
 			"weapon_trait_bespoke_shotgun_p1_increase_power_on_close_kill_child",
 			"weapon_trait_bespoke_shotgun_p2_increase_power_on_close_kill_child",
+			"weapon_trait_bespoke_shotgun_p3_increase_power_on_close_kill_child",
+			"weapon_trait_bespoke_shotgun_p4_increase_power_on_close_kill_child",
+			"weapon_trait_bespoke_shotpistol_shield_p1_increase_power_on_close_kill_child",
 		},
 	},
 	weap_trait_reload_speed_on_close_kill_child = {
@@ -476,12 +472,19 @@ mod.group_overrides = {
 			en = "Speedload"
 		},
 		buffs = {
+			-- reload_speed_on_close_kill_child
 			"weapon_trait_bespoke_autogun_p1_reload_speed_on_slide_child",
 			"weapon_trait_bespoke_autogun_p2_reload_speed_on_slide_child",
 			"weapon_trait_bespoke_autopistol_p1_reload_speed_on_slide_child",
+			"weapon_trait_bespoke_dual_autopistols_p1_reload_speed_on_slide_child",
+			"weapon_trait_bespoke_dual_stubpistols_p1_reload_speed_on_slide_child",
 			"weapon_trait_bespoke_lasgun_p3_reload_speed_on_slide_child",
 			"weapon_trait_bespoke_laspistol_p1_reload_speed_on_slide_child",
+			"weapon_trait_bespoke_meltagun_p1_reload_speed_on_slide_child",
 			"weapon_trait_bespoke_shotgun_p2_reload_speed_on_slide_child",
+			"weapon_trait_bespoke_shotgun_p3_reload_speed_on_slide_child",
+			"weapon_trait_bespoke_shotgun_p4_reload_speed_on_slide_child",
+			"weapon_trait_bespoke_shotpistol_shield_p1_reload_speed_on_slide_child",
 			"weapon_trait_bespoke_stubrevolver_p1_reload_speed_on_slide_child",
 		},
 	},
@@ -490,8 +493,11 @@ mod.group_overrides = {
 			en = "Pinning Fire"
 		},
 		buffs = {
+			-- stacking_power_bonus_on_staggering_enemies_child
 			"weapon_trait_bespoke_autopistol_p1_stacking_power_bonus_on_staggering_enemies_child",
 			"weapon_trait_bespoke_bolter_p1_stacking_power_bonus_on_staggering_enemies_child",
+			"weapon_trait_bespoke_dual_autopistols_p1_stacking_power_bonus_on_staggering_enemies_child",
+			"weapon_trait_bespoke_dual_stubpistols_p1_stacking_power_bonus_on_staggering_enemies_child",
 			"weapon_trait_bespoke_ogryn_heavystubber_p2_stacking_power_bonus_on_staggering_enemies_child",
 		},
 	},
@@ -500,11 +506,13 @@ mod.group_overrides = {
 			en = "Headtaker"
 		},
 		buffs = {
+			-- increase_power_on_hit_child
 			"weapon_trait_bespoke_chainaxe_p1_increase_power_on_hit_child",
 			"weapon_trait_bespoke_combataxe_p1_increase_power_on_hit_child",
 			"weapon_trait_bespoke_combataxe_p2_increase_power_on_hit_child",
 			"weapon_trait_bespoke_combatsword_p2_increase_power_on_hit_child",
 			"weapon_trait_bespoke_ogryn_pickaxe_2h_p1_increase_power_on_hit_child",
+			"weapon_trait_bespoke_ogryn_pickaxe_2h_p1_increase_power_on_weapon_special_hit_child",
 			"weapon_trait_bespoke_thunderhammer_2h_p1_increase_power_on_hit_child",
 		},
 	},
@@ -513,11 +521,13 @@ mod.group_overrides = {
 			en = "Slaughterer"
 		},
 		buffs = {
+			-- increase_power_on_kill_child
 			"weapon_trait_bespoke_chainaxe_p1_increase_power_on_kill_child",
 			"weapon_trait_bespoke_forcesword_p1_increase_power_on_kill_child",
 			"weapon_trait_bespoke_ogryn_combatblade_p1_increase_power_on_kill_child",
 			"weapon_trait_bespoke_ogryn_pickaxe_2h_p1_increase_power_on_kill_child",
 			"weapon_trait_bespoke_powermaul_2h_p1_increase_power_on_kill_child",
+			"weapon_trait_bespoke_powermaul_p2_increase_power_on_kill_child",
 			"weapon_trait_bespoke_powersword_p1_increase_power_on_kill_child",
 			"weapon_trait_bespoke_thunderhammer_2h_p1_increase_power_on_kill_child",
 		},
@@ -527,7 +537,9 @@ mod.group_overrides = {
 			en = "Shred"
 		},
 		buffs = {
+			-- chained_hits_increases_crit_chance_child
 			"weapon_trait_bespoke_chainsword_2h_p1_chained_hits_increases_crit_chance_child",
+			"weapon_trait_bespoke_chainsword_2h_p2_chained_hits_increases_crit_chance_child",
 			"weapon_trait_bespoke_chainsword_p1_chained_hits_increases_crit_chance_child",
 			"weapon_trait_bespoke_combataxe_p1_chained_hits_increases_crit_chance_child",
 			"weapon_trait_bespoke_combataxe_p2_chained_hits_increases_crit_chance_child",
@@ -535,6 +547,9 @@ mod.group_overrides = {
 			"weapon_trait_bespoke_combatsword_p3_chained_hits_increases_crit_chance_child",
 			"weapon_trait_bespoke_forcesword_2h_p1_chained_hits_increases_crit_chance_child",
 			"weapon_trait_bespoke_forcesword_p1_chained_hits_increases_crit_chance_child",
+			"weapon_trait_bespoke_powersword_p2_chained_hits_increases_crit_chance_child",
+			"weapon_trait_bespoke_saw_p1_chained_hits_increases_crit_chance_child",
+			"weapon_trait_bespoke_transonic_sword_transonic_knife_p1_chained_hits_increases_crit_chance_child",
 		},
 	},
 	weap_trait_chained_hits_increases_melee_cleave_child = {
@@ -542,14 +557,18 @@ mod.group_overrides = {
 			en = "Wrath"
 		},
 		buffs = {
+			-- chained_hits_increases_melee_cleave_child
 			"weapon_trait_bespoke_chainsword_2h_p1_chained_hits_increases_melee_cleave_child",
 			"weapon_trait_bespoke_chainsword_p1_chained_hits_increases_melee_cleave_child",
 			"weapon_trait_bespoke_combatsword_p1_chained_hits_increases_melee_cleave_child",
 			"weapon_trait_bespoke_combatsword_p2_chained_hits_increases_melee_cleave_child",
+			"weapon_trait_bespoke_combatsword_p4_chained_hits_increases_melee_cleave_child",
 			"weapon_trait_bespoke_forcesword_2h_p1_chained_hits_increases_melee_cleave_child",
 			"weapon_trait_bespoke_ogryn_pickaxe_2h_p1_chained_hits_increases_melee_cleave_child",
 			"weapon_trait_bespoke_powersword_2h_p1_chained_hits_increases_melee_cleave_child",
 			"weapon_trait_bespoke_powersword_p1_chained_hits_increases_melee_cleave_child",
+			"weapon_trait_bespoke_powersword_p2_chained_hits_increases_melee_cleave_child",
+			"weapon_trait_bespoke_saw_p1_chained_hits_increases_melee_cleave_child",
 		},
 	},
 	weap_trait_chained_hits_increases_power_child = {
@@ -557,10 +576,13 @@ mod.group_overrides = {
 			en = "Decimator"
 		},
 		buffs = {
+			-- chained_hits_increases_power_child
 			"weapon_trait_bespoke_combataxe_p1_chained_hits_increases_power_child",
 			"weapon_trait_bespoke_combataxe_p2_chained_hits_increases_power_child",
 			"weapon_trait_bespoke_combataxe_p3_chained_hits_increases_power_child",
-			"weapon_trait_bespoke_ogryn_gauntlet_p1_chained_melee_hits_increases_power_child"
+			"weapon_trait_bespoke_crowbar_p1_chained_hits_increases_power_child",
+			"weapon_trait_bespoke_ogryn_gauntlet_p1_chained_melee_hits_increases_power_child",
+			"weapon_trait_bespoke_saw_p1_chained_hits_increases_power_child",
 		},
 	},
 	weap_trait_consecutive_melee_hits_same_target_increases_melee_power_child = {
@@ -568,8 +590,11 @@ mod.group_overrides = {
 			en = "Relentless Strikes"
 		},
 		buffs = {
+			-- consecutive_melee_hits_same_target_increases_melee_power_child
 			"weapon_trait_bespoke_combataxe_p2_consecutive_melee_hits_same_target_increases_melee_power_child",
-			"weapon_trait_bespoke_combatsword_p3_consecutive_melee_hits_same_target_increases_melee_power_child"
+			"weapon_trait_bespoke_combatsword_p3_consecutive_melee_hits_same_target_increases_melee_power_child",
+			"weapon_trait_bespoke_powermaul_p2_consecutive_melee_hits_same_target_increases_melee_power_child",
+			"weapon_trait_bespoke_saw_p1_consecutive_melee_hits_same_target_increases_melee_power_child",
 		},
 	},
 	weap_trait_consecutive_hits_increases_stagger_child = {
@@ -577,8 +602,10 @@ mod.group_overrides = {
 			en = "Trauma"
 		},
 		buffs = {
+			-- consecutive_hits_increases_stagger_child
 			"weapon_trait_bespoke_combataxe_p3_consecutive_hits_increases_stagger_child",
 			"weapon_trait_bespoke_combatsword_p1_consecutive_hits_increases_stagger_child",
+			"weapon_trait_bespoke_crowbar_p1_consecutive_hits_increases_stagger_child",
 			"weapon_trait_bespoke_powermaul_2h_p1_consecutive_hits_increases_stagger_child",
 			"weapon_trait_bespoke_powermaul_p1_consecutive_hits_increases_stagger_child",
 			"weapon_trait_bespoke_thunderhammer_2h_p1_consecutive_hits_increases_stagger_child",
@@ -589,10 +616,18 @@ mod.group_overrides = {
 			en = "Hammerblow"
 		},
 		buffs = {
+			-- stacking_increase_impact_on_hit_child
 			"weapon_trait_bespoke_combataxe_p3_stacking_increase_impact_on_hit_child",
 			"weapon_trait_bespoke_combatsword_p1_stacking_increase_impact_on_hit_child",
+			"weapon_trait_bespoke_combatsword_shield_p1_stacking_increase_impact_on_hit_child",
+			"weapon_trait_bespoke_crowbar_p1_stacking_increase_impact_on_hit_child",
+			"weapon_trait_bespoke_maul_2h_p1_stacking_increase_impact_on_hit_child",
+			"weapon_trait_bespoke_ogryn_hammer_2h_p1_stacking_increase_impact_on_hit_child",
 			"weapon_trait_bespoke_powermaul_2h_p1_stacking_increase_impact_on_hit_child",
 			"weapon_trait_bespoke_powermaul_p1_stacking_increase_impact_on_hit_child",
+			"weapon_trait_bespoke_powermaul_p2_stacking_increase_impact_on_hit_child",
+			"weapon_trait_bespoke_powermaul_p3_stacking_increase_impact_on_hit_child",
+			"weapon_trait_bespoke_powermaul_shield_p1_stacking_increase_impact_on_hit_child",
 			"weapon_trait_bespoke_thunderhammer_2h_p1_stacking_increase_impact_on_hit_child",
 		},
 	},
@@ -601,8 +636,12 @@ mod.group_overrides = {
 			en = "Executor"
 		},
 		buffs = {
+			-- chained_weakspot_hits_increases_power_child
 			"weapon_trait_bespoke_combatknife_p1_chained_weakspot_hits_increases_power_child",
+			"weapon_trait_bespoke_dual_shivs_p1_chained_weakspot_hits_increases_power_child",
 			"weapon_trait_bespoke_forcesword_p1_chained_weakspot_hits_increases_power_child",
+			"weapon_trait_bespoke_galvanic_rifle_p1_chained_weakspot_hits_increases_power_child",
+			"weapon_trait_bespoke_shotpistol_shield_p1_chained_weakspot_hits_increases_power_child",
 			"weapon_trait_bespoke_stubrevolver_p1_chained_weakspot_hits_increases_power_child",
 		},
 	},
@@ -611,7 +650,9 @@ mod.group_overrides = {
 			en = "Haymaker"
 		},
 		buffs = {
+			-- heavy_chained_hits_increases_killing_blow_chance_child
 			"weapon_trait_bespoke_combatknife_p1_heavy_chained_hits_increases_killing_blow_chance_child",
+			"weapon_trait_bespoke_dual_shivs_p1_heavy_chained_hits_increases_killing_blow_chance_child",
 			"weapon_trait_bespoke_ogryn_club_p2_heavy_chained_hits_increases_killing_blow_chance_child",
 		},
 	},
@@ -620,7 +661,10 @@ mod.group_overrides = {
 			en = "Bladed Momentum"
 		},
 		buffs = {
+			-- rending_on_multiple_hits_child
 			"weapon_trait_bespoke_combatsword_p2_rending_on_multiple_hits_child",
+		"weapon_trait_bespoke_combatsword_p4_rending_on_multiple_hits_child",
+		"weapon_trait_bespoke_transonic_sword_transonic_knife_p1_rending_on_multiple_hits_child",
 		},
 	},
 	weap_trait_elite_kills_grants_stackable_power_child = {
@@ -629,6 +673,7 @@ mod.group_overrides = {
 		},
 		buffs = {
 			"weapon_trait_bespoke_forcesword_p1_elite_kills_grants_stackable_power_child",
+			"weapon_trait_bespoke_crowbar_p1_elite_kills_grants_stackable_power_child",
 		},
 	},
 	weap_trait_consecutive_hits_increases_ranged_power_child = {
@@ -636,6 +681,9 @@ mod.group_overrides = {
 			en = "Overwhelming Fire"
 		},
 		buffs = {
+			-- consecutive_hits_increases_ranged_power_child
+			"weapon_trait_bespoke_arc_rifle_p1_consecutive_hits_increases_ranged_power_child",
+			"weapon_trait_bespoke_meltagun_p1_consecutive_hits_increases_ranged_power_child",
 			"weapon_trait_bespoke_ogryn_heavystubber_p1_consecutive_hits_increases_ranged_power_child",
 			"weapon_trait_bespoke_ogryn_heavystubber_p2_consecutive_hits_increases_ranged_power_child",
 		},
@@ -645,7 +693,8 @@ mod.group_overrides = {
 			en = "Cranial Grounding"
 		},
 		buffs = {
-			"weapon_trait_bespoke_powersword_2h_p1_chained_weakspot_hits_increase_finesse_and_reduce_overheat_child"
+			"weapon_trait_bespoke_powersword_2h_p1_chained_weakspot_hits_increase_finesse_and_reduce_overheat_child",
+			"weapon_trait_bespoke_powersword_p2_chained_weakspot_hits_increase_finesse_and_reduce_overheat_child",
 		},
 	},
 	weap_trait_stacking_buff_on_continuous_fire = {
@@ -670,6 +719,7 @@ mod.group_overrides = {
 			en = "Surgical"
 		},
 		buffs = {
+			-- chance_based_on_aim_time
 			"weap_trait_chance_based_on_aim_time",
 			"weapon_trait_bespoke_autogun_p3_crit_chance_based_on_aim_time",
 			"weapon_trait_bespoke_bolter_p1_crit_chance_based_on_aim_time",
@@ -684,7 +734,19 @@ mod.group_overrides = {
 			"weapon_trait_bespoke_shotpistol_shield_p1_crit_chance_based_on_aim_time",
 			"weapon_trait_bespoke_stubrevolver_p1_crit_chance_based_on_aim_time",
 		}
-	}
+	},
+	weap_trait_custom_stack_finess_on_one_hit = {
+		loc = {
+			en =  "Decapitator"
+		},
+		buffs = {
+			"weapon_trait_bespoke_combatsword_p2_stacking_finesse_on_one_hit_kill_child",
+			"weapon_trait_bespoke_combatsword_p3_stacking_finesse_on_one_hit_kill_child",
+			"weapon_trait_bespoke_combatsword_p4_stacking_finesse_on_one_hit_kill_child",
+			"weapon_trait_bespoke_combataxe_p1_stacking_rending_on_one_hit_kill_child",
+			"weapon_trait_bespoke_saw_p1_stacking_finesse_on_one_hit_kill_child",
+		}
+	},
 }
 mod.group_buffs = {}
 mod.child_parent_buffs = {}
@@ -738,7 +800,7 @@ end
 
 for _, buff_name in ipairs(mod.buff_names) do
 	loc["enable_" .. buff_name] = loc["enable"]
-	loc["color_" .. buff_name] = loc["color"]
+	loc["color_new_" .. buff_name] = loc["color"]
 	loc["showlabel_" .. buff_name] = loc["showlabel"]
 
 	local key = "group_" .. buff_name
@@ -752,7 +814,7 @@ end
 
 for group_name, group in pairs(mod.group_overrides) do
 	loc["enable_g_" .. group_name] = loc["enable"]
-	loc["color_g_" .. group_name] = loc["color"]
+	loc["color_new_g_" .. group_name] = loc["color"]
 	loc["showlabel_g_" .. group_name] = loc["showlabel"]
 	loc["group_g_" .. group_name] = group.loc or {}
 end

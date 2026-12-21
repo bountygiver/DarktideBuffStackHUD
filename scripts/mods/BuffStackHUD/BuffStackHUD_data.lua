@@ -1,46 +1,28 @@
 local mod = get_mod("BuffStackHUD")
 
-local color_option = {}
 local sort_by_alpha = false
 --sort_by_alpha = true
-
-local _is_duplicated = function(a, color_name)
-    local join = function(t)
-        return string.format("%s,%s,%s", t[2], t[3], t[4])
-    end
-
-    for i, table in ipairs(color_option) do
-        local b = Color[table.text](255, true)
-
-        if join(a) == join(b) then
-			if color_name < table.text then
-				-- Make sure we use the name with the earliest appearance on alphabatical order.
-				table.text = color_name
-			end
-            return true
-        end
-    end
-
-    return false
-end
-
-
-for i, name in ipairs(Color.list) do
-    if not _is_duplicated(Color[name](255, true), name) then
-        color_option[#color_option + 1] = { text = name, value = name }
-    end
-end
-
-table.sort(color_option, function(a, b)
-    return a.text < b.text
-end)
 
 local widgets = {
 }
 local lock_options = {}
 lock_options[1] = { text = "Slot not Reserved", value = "" }
 
-for _, buff_name in ipairs(mod.buff_names) do
+local migrated = mod:get("color_old_to_new")
+if not migrated then
+	mod:set("color_old_to_new", true)
+end
+
+for _, buff_name in pairs(mod.buff_names) do
+	if not migrated then
+		local old_color = mod:get("color_" .. buff_name)
+		if old_color then
+			mod:set("color_" .. buff_name, nil)
+			if Color[old_color] then
+				mod:set("color_new_" .. buff_name, Color[old_color](255, true))
+			end
+		end
+	end
 	widgets[#widgets + 1] = {
 		setting_id = "group_" .. buff_name,
 		type = "group",
@@ -56,10 +38,9 @@ for _, buff_name in ipairs(mod.buff_names) do
 				default_value = true
 			},
 			{
-				setting_id = "color_" .. buff_name,
-				type = "dropdown",
-				default_value = "dark_magenta",
-				options = table.clone(color_option)
+				setting_id = "color_new_" .. buff_name,
+				type = "color",
+				default_value = {255, 255, 255, 255},
 			},
 		}
 	}
@@ -70,6 +51,15 @@ for _, buff_name in ipairs(mod.buff_names) do
 end
 
 for group_name, _ in pairs(mod.group_overrides) do
+	if not migrated then
+		local old_color = mod:get("color_g_" .. group_name)
+		if old_color then
+			mod:set("color_g_" .. group_name, nil)
+			if Color[old_color] then
+				mod:set("color_new_g_" .. group_name, Color[old_color](255, true))
+			end
+		end
+	end
 	widgets[#widgets + 1] = {
 		setting_id = "group_g_" .. group_name,
 		type = "group",
@@ -85,10 +75,9 @@ for group_name, _ in pairs(mod.group_overrides) do
 				default_value = true
 			},
 			{
-				setting_id = "color_g_" .. group_name,
-				type = "dropdown",
-				default_value = "dark_magenta",
-				options = table.clone(color_option)
+				setting_id = "color_new_g_" .. group_name,
+				type = "color",
+				default_value = {255, 255, 255, 255},
 			}
 		}
 	}
